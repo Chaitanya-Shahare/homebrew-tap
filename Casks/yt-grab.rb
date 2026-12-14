@@ -1,6 +1,6 @@
 cask "yt-grab" do
-  version "0.0.0"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  version "1.0.0"
+  sha256 "e266cd2f140f67955a335c53db974f3335cc1055c10cc58b71915e67d781a274"
 
   url "https://github.com/Chaitanya-Shahare/yt-grab/releases/download/v#{version}/YT-Grab-#{version}.zip"
   name "YT Grab"
