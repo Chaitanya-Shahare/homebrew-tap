@@ -19,6 +19,12 @@ cask "yt-grab" do
   audio_unit_plugin "YT Grab.component"
   vst3_plugin "YT Grab.vst3"
 
+  # The plug-in is ad-hoc signed, not notarized, so Gatekeeper rejects it while
+  # it carries the download quarantine flag. Clear it before it is moved into place.
+  preflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}"]
+  end
+
   # Make macOS re-read its Audio Unit list so hosts see the new version.
   postflight_steps do
     terminate_process "AudioComponentRegistrar"
@@ -31,8 +37,5 @@ cask "yt-grab" do
 
     Downloads are saved to ~/Music/YT Grab.
     If downloads fail with HTTP 403, run: brew upgrade yt-dlp
-
-    If your DAW refuses to load the plug-in, run:
-      xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/"YT Grab.vst3" ~/Library/Audio/Plug-Ins/Components/"YT Grab.component"
   EOS
 end
